@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summer Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #F9F3E8;
+      min-height: 100vh;
+      display: block;
+      font-family: 'Jost', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      margin: 0 auto;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      background: rgba(249,243,232,0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .navbar img {
+      height: 34px;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5A4A3A;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #C4714A; }
+
+    /* ── Brand Bar ── */
+    .brand-bar{background:#1C1612;text-align:center;padding:60px 24px}
+    .brand-rule{width:80px;height:1px;background:#BF5E42;margin:0 auto 28px}
+    .brand-rule.b{margin:28px auto 0}
+    .brand-bar h2{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,12vw,72px);font-weight:500;letter-spacing:0.15em;color:#F9F3E8;line-height:1;text-transform:uppercase}
+    .brand-est{font-size:12px;letter-spacing:0.4em;color:#BF5E42;text-transform:uppercase;margin-top:10px}
+    .brand-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:rgba(249,243,232,0.5);margin-top:8px}
+
+    /* ── Stats Strip ── */
+    .stats-strip{background:#F9F3E8;padding:48px 20px}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:420px;margin:0 auto}
+    @media(max-width:400px){.stats-grid{grid-template-columns:1fr;gap:20px}}
+    .stat-col{text-align:center}
+    .stat-col svg{width:26px;height:26px;color:#BF5E42;margin-bottom:8px}
+    .stat-label{font-size:9px;letter-spacing:0.3em;color:#B0A090;text-transform:uppercase}
+    .stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500;color:#231810;line-height:1.1}
+    .stat-desc{font-size:11px;color:#8A7A6A;margin-top:3px}
+
+    /* ── Visit Us ── */
+    .visit-section{background:#fff;padding:52px 20px}
+    .visit-head{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:500;letter-spacing:0.08em;color:#1C1612;margin-bottom:28px}
+    .visit-row{display:flex;gap:12px;margin-bottom:18px;align-items:flex-start}
+    .visit-row svg{width:17px;height:17px;color:#BF5E42;flex-shrink:0;margin-top:3px}
+    .visit-row-lbl{font-size:9px;letter-spacing:0.26em;color:#B0A090;text-transform:uppercase;margin-bottom:3px}
+    .visit-row-val{font-size:13px;color:#1C1612;line-height:1.55}
+    .visit-row-val a{color:#BF5E42;text-decoration:none}
+    .dir-btn{display:inline-flex;align-items:center;gap:7px;margin-top:18px;background:#1C1612;color:#F9F3E8;padding:11px 22px;border-radius:30px;font-size:11px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:background .18s}
+    .dir-btn:hover{background:#BF5E42}
+    .dir-btn svg{width:13px;height:13px}
+    .map-wrap{margin-top:24px;border-radius:14px;overflow:hidden}
+
+    /* ── New Footer ── */
+    .site-footer{background:#1C1612;text-align:center;padding:40px 20px 28px}
+    .ft-brand{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;letter-spacing:0.14em;color:#F9F3E8;text-transform:uppercase}
+    .ft-est{font-size:10px;letter-spacing:0.36em;color:#BF5E42;text-transform:uppercase;margin-top:4px}
+    .ft-icons{display:flex;justify-content:center;gap:16px;margin:18px 0}
+    .ft-ico{width:38px;height:38px;border-radius:50%;border:1px solid rgba(249,243,232,0.18);display:flex;align-items:center;justify-content:center;color:rgba(249,243,232,0.6);text-decoration:none;transition:border-color .18s,color .18s}
+    .ft-ico:hover{border-color:#BF5E42;color:#BF5E42}
+    .ft-ico svg{width:16px;height:16px}
+    .ft-copy{font-size:10px;letter-spacing:0.1em;color:rgba(249,243,232,0.3);border-top:1px solid rgba(249,243,232,0.08);padding-top:18px;margin-top:4px}
+
+    .season-label {
+      text-align: center;
+      padding: 72px 0 6px;
+      font-size: 9px;
+      letter-spacing: 0.42em;
+      color: #C0AE9A;
+      text-transform: uppercase;
+    }
+
+    /* ── Heading ── */
+    .heading-wrap { text-align: center; padding: 6px 24px 30px; }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #231810;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    h1 span { display: block; }
+    h1 .rule { display: block; width: 48px; height: 1px; background: #C0AE9A; margin: 9px auto; }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #A8906A;
+      margin-top: 10px;
+    }
+
+    /* ── Section divider ── */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .sec-head-line { flex: 1; height: 1px; background: #DDD0BE; }
+    .sec-head-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+      color: #B0988A;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ── Swiper ── */
+    .swiper-wrap {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card {
+      position: absolute;
+      width: 240px; height: 360px;
+      top: 20px; left: 50%;
+      border-radius: 26px;
+      overflow: hidden;
+      will-change: transform, opacity;
+      transition:
+        transform  0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        opacity    0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        box-shadow 0.52s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .card[data-state="active"] {
+      transform: translateX(-50%) scale(1) rotate(0deg);
+      opacity: 1;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.24), 0 8px 28px rgba(0,0,0,0.12);
+      z-index: 10; cursor: grab;
+    }
+    .card[data-state="active"]:active { cursor: grabbing; }
+    .card[data-state="next"] {
+      transform: translateX(calc(-50% + 172px)) scale(0.86) rotate(3deg);
+      opacity: 0.68; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      z-index: 9; cursor: pointer;
+    }
+    .card[data-state="prev"] {
+      transform: translateX(calc(-50% - 172px)) scale(0.86) rotate(-3deg);
+      opacity: 0.50; z-index: 8; cursor: pointer;
+    }
+    .card[data-state="far-right"] {
+      transform: translateX(calc(-50% + 344px)) scale(0.72) rotate(6deg);
+      opacity: 0; z-index: 2; pointer-events: none;
+    }
+    .card[data-state="far-left"] {
+      transform: translateX(calc(-50% - 344px)) scale(0.72) rotate(-6deg);
+      opacity: 0; z-index: 2; pointer-events: none;
+    }
+
+    .card-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .card-vign {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, rgba(0,0,0,0.42) 0%, transparent 50%),
+        linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, transparent 35%);
+    }
+    .card-chip {
+      position: absolute; top: 15px; left: 15px;
+      background: rgba(255,255,255,0.20);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: rgba(255,255,255,0.96);
+      font-size: 8px; font-weight: 500; letter-spacing: 0.24em;
+      padding: 5px 12px; border-radius: 20px; text-transform: uppercase;
+    }
+
+    /* ── Info ── */
+    .info {
+      text-align: center; padding: 22px 28px 10px; min-height: 88px;
+      transition: opacity 0.22s ease;
+    }
+    .info.fade { opacity: 0; }
+    .info-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px; font-weight: 500; color: #231810;
+      letter-spacing: 0.04em; line-height: 1.2;
+    }
+    .info-cat {
+      font-size: 9.5px; letter-spacing: 0.32em; color: #A8906A;
+      text-transform: uppercase; margin-top: 7px;
+    }
+
+    /* ── Dots ── */
+    .dots {
+      display: flex; justify-content: center; align-items: center;
+      gap: 7px; padding: 8px 0 20px;
+    }
+    .dot {
+      height: 6px; width: 6px; border-radius: 3px; background: #D8CBBA;
+      transition: width 0.38s cubic-bezier(0.25,0.46,0.45,0.94), background 0.38s ease;
+    }
+    .dot.active { width: 22px; background: #C4714A; }
+
+    /* ── Arrows ── */
+    .controls { display: flex; justify-content: center; gap: 18px; padding: 0 0 22px; }
+    .ctrl-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1.5px solid #C8BAA8; background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: #6A5040;
+      transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.14s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ctrl-btn:hover  { border-color: #C4714A; color: #C4714A; background: rgba(196,113,74,0.07); }
+    .ctrl-btn:active { transform: scale(0.90); }
+    .ctrl-btn svg    { width: 18px; height: 18px; }
+
+    /* ── CTA ── */
+    .cta {
+      margin: 6px 20px 36px; background: #231810; border-radius: 16px;
+      padding: 19px 28px; display: flex; align-items: center;
+      justify-content: center; gap: 12px; cursor: pointer;
+      transition: background 0.2s, transform 0.14s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cta:hover  { background: #3A2518; }
+    .cta:active { transform: scale(0.98); }
+    .cta-text {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.30em;
+      color: #F9F3E8; text-transform: uppercase;
+    }
+    .cta-arrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; color: #C4714A; line-height: 1;
+    }
+
+    /* ── Catalogue ── */
+    .cat-section { padding: 10px 20px 16px; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .cat-card {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      display: flex; flex-direction: column;
+    }
+    .cat-card-img-wrap {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+    }
+    .cat-card-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .cat-card:hover .cat-card-img-wrap img { transform: scale(1.04); }
+
+    .cat-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(255,255,255,0.22); backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.30); color: #fff;
+      font-size: 7.5px; font-weight: 500; letter-spacing: 0.20em;
+      padding: 4px 9px; border-radius: 20px; text-transform: uppercase;
+    }
+    .cat-card-body {
+      padding: 12px 13px 13px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .cat-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px; font-weight: 500; color: #231810;
+      letter-spacing: 0.02em; line-height: 1.25;
+    }
+    .cat-card-sub {
+      font-size: 8.5px; letter-spacing: 0.22em; color: #B09880;
+      text-transform: uppercase; margin-top: -6px;
+    }
+    .cat-wa-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: #25D366; color: #fff; border-radius: 10px;
+      padding: 9px 10px; text-decoration: none;
+      font-size: 9.5px; font-weight: 500; letter-spacing: 0.10em;
+      text-transform: uppercase;
+      transition: background 0.18s, transform 0.13s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cat-wa-btn:hover  { background: #1ebe5d; }
+    .cat-wa-btn:active { transform: scale(0.96); }
+    .cat-wa-btn svg    { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── Reviews section ── */
+    .reviews-section { padding: 24px 20px 48px; }
+
+    /* Star rating input */
+    .star-input {
+      display: flex; flex-direction: row-reverse;
+      justify-content: flex-end; gap: 4px;
+    }
+    .star-input input { display: none; }
+    .star-input label {
+      font-size: 26px; color: #DDD0BE; cursor: pointer;
+      transition: color 0.15s; line-height: 1;
+    }
+    .star-input label:hover,
+    .star-input label:hover ~ label,
+    .star-input input:checked ~ label { color: #E8A030; }
+
+    /* Review form card */
+    .review-form-card {
+      background: #fff; border-radius: 20px;
+      padding: 22px 20px; margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .review-form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 500; color: #231810;
+      letter-spacing: 0.04em; margin-bottom: 18px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 9px; letter-spacing: 0.28em;
+      color: #A8906A; text-transform: uppercase; margin-bottom: 7px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%; background: #F9F3E8; border: 1.5px solid #E8DECE;
+      border-radius: 12px; padding: 11px 14px;
+      font-family: 'Jost', sans-serif; font-size: 13px; color: #231810;
+      outline: none; resize: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: #C4714A; }
+    .form-group textarea { height: 90px; line-height: 1.5; }
+
+    .submit-btn {
+      width: 100%; background: #231810; color: #F9F3E8;
+      border: none; border-radius: 12px; padding: 14px;
+      font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s, transform 0.13s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .submit-btn:hover  { background: #3A2518; }
+    .submit-btn:active { transform: scale(0.98); }
+
+    .form-success {
+      display: none; text-align: center; padding: 12px 0 4px;
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 17px; color: #C4714A;
+    }
+
+    /* Review cards */
+    .review-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .review-card {
+      background: #fff; border-radius: 18px; padding: 18px 18px 16px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+      animation: slideIn 0.35s ease forwards;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .review-top {
+      display: flex; align-items: center;
+      justify-content: space-between; margin-bottom: 10px;
+    }
+    .review-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; font-weight: 500; color: #231810;
+    }
+    .review-stars { font-size: 14px; color: #E8A030; letter-spacing: 1px; }
+    .review-product {
+      font-size: 8.5px; letter-spacing: 0.22em; color: #C4714A;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .review-text {
+      font-size: 13px; color: #5A4A3A; line-height: 1.6;
+    }
+    .review-date {
+      font-size: 9px; color: #C0AE9A; margin-top: 10px; letter-spacing: 0.1em;
+    }
+
+    .no-reviews {
+      text-align: center; padding: 28px 0;
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 16px; color: #C0AE9A;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <img src="logo/love-guru-logo.png" alt="Love Guru"
+       onerror="this.style.display='none'">
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#catGrid">Catalogue</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="season-label" id="seasonLabel">Summer Collection</div>
+
+  <div class="heading-wrap">
+    <h1>
+      <span id="headLine1">Summer</span>
+      <em class="rule"></em>
+      <span id="headLine2">Collection</span>
+    </h1>
+    <p class="subtitle" id="headSub">Warm days, effortless looks.</p>
+  </div>
+
+  <div class="swiper-wrap" id="swiperWrap"></div>
+
+  <div class="info" id="info">
+    <div class="info-name" id="infoName"></div>
+    <div class="info-cat"  id="infoCat"></div>
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="prevBtn" aria-label="Previous">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="ctrl-btn" id="nextBtn" aria-label="Next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="cta" role="button" tabindex="0">
+    <span class="cta-text">Shop the Look</span>
+    <span class="cta-arrow">→</span>
+  </div>
+
+  <!-- Catalogue -->
+  <section class="cat-section">
+    <div class="sec-head">
+      <div class="sec-head-line"></div>
+      <span class="sec-head-label">Full Catalogue</span>
+      <div class="sec-head-line"></div>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews-section">
+    <div class="sec-head">
+      <div class="sec-head-line"></div>
+      <span class="sec-head-label">Customer Reviews</span>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <!-- Write a review form -->
+    <div class="review-form-card">
+      <div class="review-form-title">Share Your Experience</div>
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="rvName" placeholder="e.g. Priya S." maxlength="40">
+      </div>
+
+      <div class="form-group">
+        <label>Item Purchased</label>
+        <input type="text" id="rvProduct" placeholder="e.g. Soleil Slip Dress" maxlength="60">
+      </div>
+
+      <div class="form-group">
+        <label>Rating</label>
+        <div class="star-input" id="starInput">
+          <input type="radio" name="stars" id="s5" value="5"><label for="s5">★</label>
+          <input type="radio" name="stars" id="s4" value="4"><label for="s4">★</label>
+          <input type="radio" name="stars" id="s3" value="3"><label for="s3">★</label>
+          <input type="radio" name="stars" id="s2" value="2"><label for="s2">★</label>
+          <input type="radio" name="stars" id="s1" value="1"><label for="s1">★</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Your Review</label>
+        <textarea id="rvText" placeholder="How did you feel wearing it? Fit, fabric, style..."></textarea>
+      </div>
+
+      <button class="submit-btn" id="submitReview">Post Review</button>
+      <div class="form-success" id="formSuccess">Thank you! Your review has been posted ✦</div>
+    </div>
+
+    <!-- Review list -->
+    <div class="review-list" id="reviewList"></div>
+  </section>
+
+</div><!-- end .page -->
+
+<!-- Brand Hero Bar -->
+<section class="brand-bar">
+    <div class="brand-rule"></div>
+    <h2>Love Guru</h2>
+    <p class="brand-est">Est. 2021</p>
+    <p class="brand-tag">Dressing You With Love, Since 2021</p>
+    <div class="brand-rule b"></div>
+  </section>
+
+  <!-- Stats Strip -->
+  <section class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat-col">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="stat-label">Founded</div>
+        <div class="stat-num">2021</div>
+        <div class="stat-desc">Started in Dehradun</div>
+      </div>
+      <div class="stat-col">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <div class="stat-label">Collections</div>
+        <div class="stat-num">500+</div>
+        <div class="stat-desc">Styles every season</div>
+      </div>
+      <div class="stat-col">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <div class="stat-label">Customers</div>
+        <div class="stat-num">10K+</div>
+        <div class="stat-desc">Happy girls across India</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Us -->
+  <section class="visit-section" id="about">
+    <div class="visit-head">Visit Us</div>
+    <div class="visit-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <div>
+        <div class="visit-row-lbl">Our Store</div>
+        <div class="visit-row-val"><strong>Love Guru</strong><br>Shop No. 12, Paltan Bazaar,<br>Dehradun, Uttarakhand — 248001</div>
+      </div>
+    </div>
+    <div class="visit-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div>
+        <div class="visit-row-lbl">Timings</div>
+        <div class="visit-row-val">Mon – Sat &nbsp; 10:00 am – 8:00 pm<br><span style="color:#B0A090;font-size:11px">Sunday: Closed</span></div>
+      </div>
+    </div>
+    <div class="visit-row">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <div>
+        <div class="visit-row-lbl">WhatsApp</div>
+        <div class="visit-row-val"><a id="visitWa" href="#">Chat with us</a></div>
+      </div>
+    </div>
+    <a class="dir-btn" href="https://maps.google.com/?q=Paltan+Bazaar+Dehradun+Uttarakhand" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      Get Directions
+    </a>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55.0!2d78.0322!3d30.3165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390929c356c888af%3A0x4c3562c032518799!2sDehradun%2C+Uttarakhand!5e0!3m2!1sen!2sin!4v1" width="100%" height="260" style="border:0;display:block" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="ft-brand">Love Guru</div>
+  <div class="ft-est">Est. 2021</div>
+  <div class="ft-icons">
+    <a class="ft-ico" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+    </a>
+    <a class="ft-ico" id="footerWaLink" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+    <a class="ft-ico" href="https://maps.google.com/?q=Paltan+Bazaar+Dehradun+Uttarakhand" target="_blank" rel="noopener" aria-label="Google Maps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </a>
+  </div>
+  <div class="ft-copy">© 2026 Love Guru. Made with <span style="color:#BF5E42">♥</span> in Dehradun</div>
+</footer>
+
+<script>
+/* ── Load page header from admin localStorage ── */
+(function() {
+  try {
+    const h = JSON.parse(localStorage.getItem('loveGuruHeader') || '{}');
+    if (h.season) document.getElementById('seasonLabel').textContent = h.season;
+    if (h.line1)  document.getElementById('headLine1').textContent   = h.line1;
+    if (h.line2)  document.getElementById('headLine2').textContent   = h.line2;
+    if (h.sub)    document.getElementById('headSub').textContent     = h.sub;
+  } catch(e) {}
+})();
+
+/* ═══════════════════════════════════════
+   SWIPER
+═══════════════════════════════════════ */
+const swiperItems = [
+  { name:"Soleil Slip Dress",  cat:"Boho · Beach",       chip:"NEW",        img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop" },
+  { name:"Riviera Co-ord Set", cat:"Resort · Casual",    chip:"BESTSELLER", img:"https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&auto=format&fit=crop" },
+  { name:"Terra Wrap Skirt",   cat:"Boho · Earth",       chip:"HOT PICK",   img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop" },
+  { name:"Linen Blanc Set",    cat:"Minimal · Beach",    chip:"NEW",        img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&auto=format&fit=crop" },
+  { name:"Floral Midi Dress",  cat:"Romantic · Garden",  chip:"TRENDING",   img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&auto=format&fit=crop" },
+  { name:"Azure Sundress",     cat:"Coastal · Breezy",   chip:"STAFF PICK", img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop" },
+];
+
+let cur = 0;
+const N = swiperItems.length;
+let isDrag = false, autoTimer = null;
+
+const wrap     = document.getElementById('swiperWrap');
+const infoEl   = document.getElementById('info');
+const nameEl   = document.getElementById('infoName');
+const catEl    = document.getElementById('infoCat');
+const dotsWrap = document.getElementById('dots');
+
+const cardEls = swiperItems.map((it, i) => {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.dataset.index = i;
+  el.innerHTML = `<img class="card-img" src="${it.img}" alt="${it.name}" draggable="false"><div class="card-vign"></div><div class="card-chip">${it.chip}</div>`;
+  wrap.appendChild(el);
+  return el;
+});
+
+const dotEls = swiperItems.map(() => {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  dotsWrap.appendChild(d);
+  return d;
+});
+
+function cardState(idx) {
+  const d = (idx - cur + N) % N;
+  if (d === 0) return 'active';
+  if (d === 1) return 'next';
+  if (d === N-1) return 'prev';
+  if (d <= Math.floor(N/2)) return 'far-right';
+  return 'far-left';
+}
+function render() {
+  cardEls.forEach((c,i) => { c.dataset.state = cardState(i); });
+  dotEls.forEach((d,i)  => { d.classList.toggle('active', i === cur); });
+}
+function updateInfo() {
+  infoEl.classList.add('fade');
+  setTimeout(() => {
+    nameEl.textContent = swiperItems[cur].name;
+    catEl.textContent  = swiperItems[cur].cat;
+    infoEl.classList.remove('fade');
+  }, 210);
+}
+function goNext() { cur = (cur+1) % N; render(); updateInfo(); }
+function goPrev() { cur = (cur-1+N) % N; render(); updateInfo(); }
+function startAuto() { stopAuto(); autoTimer = setInterval(goNext, 3000); }
+function stopAuto()  { clearInterval(autoTimer); autoTimer = null; }
+function resetAuto() { stopAuto(); startAuto(); }
+
+render();
+nameEl.textContent = swiperItems[0].name;
+catEl.textContent  = swiperItems[0].cat;
+startAuto();
+
+document.getElementById('nextBtn').onclick = () => { goNext(); resetAuto(); };
+document.getElementById('prevBtn').onclick = () => { goPrev(); resetAuto(); };
+
+wrap.addEventListener('click', e => {
+  if (isDrag) return;
+  const c = e.target.closest('.card');
+  if (!c) return;
+  if (c.dataset.state === 'next')      { goNext(); resetAuto(); }
+  else if (c.dataset.state === 'prev') { goPrev(); resetAuto(); }
+});
+
+let startX = null;
+const THRESHOLD = 44;
+function onStart(x) { startX = x; isDrag = false; stopAuto(); }
+function onMove(x)  { if (startX !== null && Math.abs(x-startX) > 7) isDrag = true; }
+function onEnd(x) {
+  if (startX === null) return;
+  const d = startX - x;
+  if (isDrag && Math.abs(d) > THRESHOLD) d > 0 ? goNext() : goPrev();
+  startX = null;
+  setTimeout(() => { isDrag = false; }, 20);
+  startAuto();
+}
+wrap.addEventListener('mousedown',   e => onStart(e.clientX));
+window.addEventListener('mousemove', e => { if (startX !== null) onMove(e.clientX); });
+window.addEventListener('mouseup',   e => onEnd(e.clientX));
+wrap.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive:true });
+wrap.addEventListener('touchmove',  e => onMove(e.touches[0].clientX),  { passive:true });
+wrap.addEventListener('touchend',   e => onEnd(e.changedTouches[0].clientX));
+document.addEventListener('visibilitychange', () => { document.hidden ? stopAuto() : startAuto(); });
+
+/* ═══════════════════════════════════════
+   CATALOGUE  — reads from admin localStorage first
+═══════════════════════════════════════ */
+
+/* WhatsApp number: admin saves to 'waNumber', fallback hardcoded */
+const WA_NUMBER = localStorage.getItem('waNumber') || '919999999999';
+const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hi! I'd like to know more about your collection.")}`;
+document.getElementById('visitWa').href = waUrl;
+document.getElementById('visitWa').textContent = '+' + WA_NUMBER;
+document.getElementById('footerWaLink').href = waUrl;
+
+/* Default catalogue (hardcoded fallback) */
+const defaultCatalogue = [
+  { name:"Soleil Slip Dress",    sub:"Boho · Beach",       badge:"NEW",        img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop" },
+  { name:"Riviera Co-ord",       sub:"Resort · Casual",    badge:"BESTSELLER", img:"https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&auto=format&fit=crop" },
+  { name:"Terra Wrap Skirt",     sub:"Boho · Earth",       badge:"HOT PICK",   img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&auto=format&fit=crop" },
+  { name:"Linen Blanc Set",      sub:"Minimal · Beach",    badge:"NEW",        img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&auto=format&fit=crop" },
+  { name:"Floral Midi Dress",    sub:"Romantic · Garden",  badge:"TRENDING",   img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&auto=format&fit=crop" },
+  { name:"Azure Sundress",       sub:"Coastal · Breezy",   badge:"STAFF PICK", img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop" },
+  { name:"Coral Wrap Dress",     sub:"Vacation · Breezy",  badge:"NEW",        img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&auto=format&fit=crop" },
+  { name:"Golden Kaftan",        sub:"Ethnic · Festive",   badge:"TRENDING",   img:"https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&auto=format&fit=crop" },
+  { name:"Ivory Palazzo Set",    sub:"Minimal · Resort",   badge:"NEW",        img:"https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=400&auto=format&fit=crop" },
+  { name:"Saffron Maxi Skirt",   sub:"Boho · Festive",     badge:"HOT PICK",   img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400&auto=format&fit=crop" },
+  { name:"White Crochet Top",    sub:"Beach · Casual",     badge:"TRENDING",   img:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&auto=format&fit=crop" },
+  { name:"Emerald Wrap Top",     sub:"Casual · Garden",    badge:"NEW",        img:"https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=400&auto=format&fit=crop" },
+  { name:"Blush Ruffle Dress",   sub:"Romantic · Brunch",  badge:"BESTSELLER", img:"https://images.unsplash.com/photo-1554568218-0f1715e72254?w=400&auto=format&fit=crop" },
+  { name:"Noir Resort Dress",    sub:"Minimal · Evening",  badge:"STAFF PICK", img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&auto=format&fit=crop" },
+];
+
+/* Load from admin localStorage ('loveGuruProducts'), map to catalogue format */
+function loadCatalogue() {
+  try {
+    const saved = localStorage.getItem('loveGuruProducts');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.map(p => ({
+          name:  p.name,
+          sub:   p.category || '',
+          badge: p.tag || 'NEW',
+          img:   null,
+          colors: p.colors || ['#E8DECE','#C8B8A0','#A89880'],
+        }));
+      }
+    }
+  } catch(e) {}
+  return defaultCatalogue;
+}
+
+const catalogue = loadCatalogue();
+
+const waIcon = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+
+const grid = document.getElementById('catGrid');
+catalogue.forEach(item => {
+  const msg = encodeURIComponent(`Hi! I'd like to order the *${item.name}* (${item.sub}) from the Summer Collection. Please share availability and details.`);
+  const visual = item.img
+    ? `<img src="${item.img}" alt="${item.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`
+    : `<div style="width:100%;height:100%;background:linear-gradient(145deg,${item.colors[0]},${item.colors[1]},${item.colors[2]})"></div>`;
+  const card = document.createElement('div');
+  card.className = 'cat-card';
+  card.innerHTML = `
+    <div class="cat-card-img-wrap">
+      ${visual}
+      <div class="cat-badge">${item.badge}</div>
+    </div>
+    <div class="cat-card-body">
+      <div>
+        <div class="cat-card-name">${item.name}</div>
+        <div class="cat-card-sub">${item.sub}</div>
+      </div>
+      <a class="cat-wa-btn" href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener">
+        ${waIcon} Order Now
+      </a>
+    </div>`;
+  grid.appendChild(card);
+});
+
+/* ═══════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════ */
+const STORAGE_KEY = 'lg_summer_reviews';
+
+const seedReviews = [
+  { name:"Priya M.",      product:"Soleil Slip Dress",  stars:5, text:"Absolutely in love with this dress! The fabric is so lightweight and the cut is super flattering. Got so many compliments at the beach 🌊", date:"18 May" },
+  { name:"Rhea S.",       product:"Riviera Co-ord",     stars:5, text:"The co-ord set is everything — breezy, stylish, and the colour is even more beautiful in person. Ordered via WhatsApp and delivery was super fast!", date:"14 May" },
+  { name:"Ananya K.",     product:"Floral Midi Dress",  stars:4, text:"Gorgeous print and great quality. Sizing runs slightly large so I'd suggest ordering one size down. Will definitely be ordering more pieces!", date:"10 May" },
+  { name:"Divya R.",      product:"Azure Sundress",     stars:5, text:"Perfect summer dress. Light, airy and exactly as shown. The ordering process on WhatsApp was so easy and seamless!", date:"6 May"  },
+  { name:"Meera T.",      product:"Linen Blanc Set",    stars:4, text:"Love the minimalist aesthetic. Fabric quality is excellent and it's so comfortable to wear all day. Would love more colours in this cut.", date:"2 May"  },
+];
+
+function loadReviews() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch { return []; }
+}
+function saveReviews(reviews) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews)); } catch {}
+}
+
+function starsHTML(n) {
+  return '★'.repeat(n) + '☆'.repeat(5 - n);
+}
+
+function formatDate() {
+  const d = new Date();
+  return d.toLocaleDateString('en-IN', { day:'numeric', month:'short' });
+}
+
+function renderReviews() {
+  const list = document.getElementById('reviewList');
+  const userReviews = loadReviews();
+  const all = [...userReviews, ...seedReviews];
+
+  if (all.length === 0) {
+    list.innerHTML = '<div class="no-reviews">No reviews yet — be the first!</div>';
+    return;
+  }
+
+  list.innerHTML = all.map(rv => `
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-name">${rv.name}</div>
+        <div class="review-stars">${starsHTML(rv.stars)}</div>
+      </div>
+      <div class="review-product">${rv.product}</div>
+      <div class="review-text">${rv.text}</div>
+      <div class="review-date">${rv.date}</div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('submitReview').addEventListener('click', () => {
+  const name    = document.getElementById('rvName').value.trim();
+  const product = document.getElementById('rvProduct').value.trim();
+  const text    = document.getElementById('rvText').value.trim();
+  const starEl  = document.querySelector('input[name="stars"]:checked');
+  const stars   = starEl ? parseInt(starEl.value) : 0;
+
+  if (!name || !product || !text || !stars) {
+    const fields = document.querySelectorAll('#rvName, #rvProduct, #rvText');
+    fields.forEach(f => {
+      if (!f.value.trim()) { f.style.borderColor = '#C4714A'; setTimeout(() => f.style.borderColor = '', 1500); }
+    });
+    if (!stars) {
+      const sl = document.getElementById('starInput');
+      sl.style.outline = '2px solid #C4714A'; sl.style.borderRadius = '4px';
+      setTimeout(() => { sl.style.outline = ''; }, 1500);
+    }
+    return;
+  }
+
+  const reviews = loadReviews();
+  reviews.unshift({ name, product, stars, text, date: formatDate() });
+  saveReviews(reviews);
+
+  document.getElementById('rvName').value    = '';
+  document.getElementById('rvProduct').value = '';
+  document.getElementById('rvText').value    = '';
+  if (starEl) starEl.checked = false;
+
+  const success = document.getElementById('formSuccess');
+  success.style.display = 'block';
+  setTimeout(() => { success.style.display = 'none'; }, 3000);
+
+  renderReviews();
+  document.getElementById('reviewList').scrollIntoView({ behavior:'smooth', block:'start' });
+});
+
+renderReviews();
+</script>
+</body>
+</html>

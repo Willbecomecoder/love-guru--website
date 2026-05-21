@@ -1,0 +1,42 @@
+[
+  {
+    "id": "black-series",
+    "slug": "black-series",
+    "name": "Black Series",
+    "description": "The definitive collection for those who understand that black is not just a colour — it's a statement. Heavyweight essentials in an uncompromising palette.",
+    "season": "Perennial",
+    "coverImage": null,
+    "featured": true,
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "essentials",
+    "slug": "essentials",
+    "name": "The Essentials Edit",
+    "description": "Timeless basics crafted from premium fabrics. The foundation of every great wardrobe — pieces that work harder, last longer, and feel better the more you wear them.",
+    "season": "Perennial",
+    "coverImage": null,
+    "featured": true,
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "streetwear",
+    "slug": "streetwear",
+    "name": "Street Authority",
+    "description": "Urban silhouettes meet premium construction. Inspired by the streets, refined in the studio — built for everywhere you need to be.",
+    "season": "Autumn 2025",
+    "coverImage": null,
+    "featured": true,
+    "createdAt": "2025-01-15T00:00:00.000Z"
+  },
+  {
+    "id": "new-season",
+    "slug": "new-season",
+    "name": "New Season '25",
+    "description": "Our freshest drops of the season. Straight from the design studio — the pieces defining what comes next.",
+    "season": "Spring 2025",
+    "coverImage": null,
+    "featured": false,
+    "createdAt": "2025-03-01T00:00:00.000Z"
+  }
+]

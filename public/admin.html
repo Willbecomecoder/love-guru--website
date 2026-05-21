@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Guru Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F4F2EE;color:#1C1612;display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:220px;background:#fff;border-right:1px solid #E8E0D4;display:flex;flex-direction:column;min-height:100vh;flex-shrink:0}
+.sb-logo{padding:20px;border-bottom:1px solid #E8E0D4;font-size:18px;font-weight:700;color:#BF5E42;letter-spacing:0.04em}
+.sb-section{font-size:10px;letter-spacing:0.3em;color:#B0A090;text-transform:uppercase;padding:18px 16px 6px}
+.sb-link{display:flex;align-items:center;gap:8px;padding:9px 14px;margin:2px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:#5A4A3A;text-decoration:none;border:none;background:none;width:calc(100% - 16px);text-align:left;transition:background .15s}
+.sb-link:hover{background:#F4F2EE}
+.sb-link.active{background:#FFF0EB;color:#BF5E42;font-weight:500}
+.sb-bottom{margin-top:auto;padding:16px}
+.preview-btn{display:block;text-align:center;background:#1C1612;color:#fff;padding:10px;border-radius:8px;font-size:12px;letter-spacing:0.1em;text-decoration:none;transition:background .15s}
+.preview-btn:hover{background:#3A2518}
+
+/* MAIN */
+.main{flex:1;padding:28px;overflow-x:hidden}
+.page-title{font-size:24px;font-weight:700;margin-bottom:24px;color:#1C1612}
+
+/* PANEL */
+.panel{background:#fff;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.panel-title{font-size:10px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:#B0A090;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #EDE8E0}
+
+/* FORM */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg label{display:block;font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:#8A7A6A;margin-bottom:6px}
+input,select{width:100%;background:#F8F6F2;border:1.5px solid #E8E0D4;border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px;color:#1C1612;outline:none;transition:border-color .18s}
+input:focus,select:focus{border-color:#BF5E42}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:4px}
+.row .fg{flex:1;min-width:180px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:9px 18px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:none;transition:background .15s,transform .12s}
+.btn:active{transform:scale(.96)}
+.btn-p{background:#BF5E42;color:#fff}.btn-p:hover{background:#A84A30}
+.btn-s{background:#F0EDE8;color:#5A4A3A}.btn-s:hover{background:#E4DED6}
+.btn-d{background:#FBE8E5;color:#B83020}.btn-d:hover{background:#F4D0CA}
+.btn-sm{padding:6px 12px;font-size:11px}
+.btn-icon{padding:6px;border-radius:7px}
+.fa{display:flex;gap:8px;margin-top:14px}
+
+/* PRODUCT ITEMS */
+.list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.list-head .panel-title{margin:0;border:0;padding:0}
+.hint{font-size:11px;color:#B0A090}
+
+.p-item{background:#F8F6F2;border:1.5px solid #EDE8E0;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;transition:border-color .2s,box-shadow .2s}
+.p-item.drag-over{border-color:#BF5E42;background:#FFF5F2;box-shadow:0 0 0 3px rgba(191,94,66,.12)}
+.p-item.dragging{opacity:.4}
+.handle{cursor:grab;color:#C8BEB4;padding:4px;flex-shrink:0}
+.handle:active{cursor:grabbing}
+.swatch{width:36px;height:46px;border-radius:7px;flex-shrink:0;border:1px solid rgba(0,0,0,.06)}
+.p-info{flex:1;min-width:0}
+.p-name{font-size:15px;font-weight:600;color:#1C1612;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-meta{font-size:11px;color:#9A8A7A;margin-top:2px}
+.p-tag{display:inline-block;background:#FFF0EB;color:#BF5E42;font-size:8px;font-weight:600;letter-spacing:0.18em;padding:2px 7px;border-radius:20px;text-transform:uppercase;margin-left:5px}
+.p-btns{display:flex;gap:5px;flex-shrink:0}
+
+/* EDIT PANEL */
+.edit-panel{display:none;background:#fff;border:1.5px solid #BF5E42;border-radius:12px;padding:14px;margin-bottom:8px}
+.edit-panel.open{display:block}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:#1C1612;color:#F9F3E8;padding:10px 22px;border-radius:50px;font-size:13px;z-index:999;opacity:0;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:680px){
+  body{flex-direction:column}
+  .sidebar{width:100%;min-height:auto;flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid #E8E0D4}
+  .sb-logo{padding:14px 16px}
+  .sb-section{display:none}
+  .sb-bottom{margin:auto 0;padding:8px}
+  .main{padding:16px}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-logo">Love Guru</div>
+  <div class="sb-section">Products</div>
+  <button class="sb-link active" onclick="show('secProducts')">📦 All Products</button>
+  <button class="sb-link" onclick="show('secAdd')">➕ Add Product</button>
+  <div class="sb-section">Hero</div>
+  <button class="sb-link" onclick="show('secHero')">🎨 Hero Slides</button>
+  <div class="sb-section">Settings</div>
+  <button class="sb-link" onclick="show('secSettings')">📱 WhatsApp</button>
+  <div class="sb-bottom">
+    <a class="preview-btn" href="summer-collection.html" target="_blank">Preview Site ↗</a>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="page-title">Dashboard</div>
+
+  <!-- Products -->
+  <div class="panel" id="secProducts">
+    <div class="list-head">
+      <div class="panel-title">Products <span id="cnt" style="font-size:10px;color:#B0A090;font-weight:400;letter-spacing:0"></span></div>
+      <span class="hint">⠿ drag to reorder</span>
+    </div>
+    <div id="pList"></div>
+  </div>
+
+  <!-- Add -->
+  <div class="panel" id="secAdd">
+    <div class="panel-title">Add New Product</div>
+    <div class="grid2">
+      <div class="fg"><label>Name *</label><input id="nName" placeholder="e.g. Ivory Maxi Dress"></div>
+      <div class="fg"><label>Price ₹ *</label><input id="nPrice" type="number" placeholder="2499" min="1"></div>
+      <div class="fg"><label>Category</label>
+        <select id="nCat">
+          <option>Dresses</option><option>Co-ords</option><option>Kaftans</option>
+          <option>Tops</option><option>Skirts</option><option>Sets</option>
+        </select>
+      </div>
+      <div class="fg"><label>Tag</label>
+        <select id="nTag">
+          <option>NEW</option><option>BESTSELLER</option><option>LIMITED</option>
+          <option>SALE</option><option>EXCLUSIVE</option><option>TRENDING</option>
+          <option>HOT PICK</option><option>STAFF PICK</option>
+        </select>
+      </div>
+    </div>
+    <div class="fa">
+      <button class="btn btn-p" onclick="addProduct()">+ Add Product</button>
+      <button class="btn btn-s" onclick="clearAdd()">Clear</button>
+    </div>
+  </div>
+
+  <!-- Hero / Page Header -->
+  <div class="panel" id="secHero">
+    <div class="panel-title">Page Header</div>
+    <div class="grid2">
+      <div class="fg"><label>Season Label</label><input id="hSeason" placeholder="Summer Collection"></div>
+      <div class="fg"><label>Subtitle</label><input id="hSub" placeholder="Warm days, effortless looks."></div>
+      <div class="fg"><label>Heading Line 1</label><input id="hLine1" placeholder="Summer"></div>
+      <div class="fg"><label>Heading Line 2</label><input id="hLine2" placeholder="Collection"></div>
+    </div>
+    <div class="fa">
+      <button class="btn btn-p" onclick="saveHero()">💾 Save Header</button>
+      <button class="btn btn-s" onclick="resetHero()">Reset Default</button>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="panel" id="secSettings">
+    <div class="panel-title">WhatsApp Settings</div>
+    <div class="row">
+      <div class="fg">
+        <label>WhatsApp Number
+          <span style="font-size:10px;color:#B0A090;font-weight:300;text-transform:none;letter-spacing:0"> — country code + number, no spaces (e.g. 919876543210)</span>
+        </label>
+        <input id="waIn" type="tel" placeholder="919999999999">
+      </div>
+      <button class="btn btn-p" onclick="saveWA()">Save</button>
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script>
+/* ── Fallback default data (inline, no external file needed) ── */
+const WHATSAPP_NUMBER = '919999999999';
+const products = [
+  { id:1, name:'Ivory Maxi Sundress', price:2499, category:'Dresses',  tag:'NEW',       colors:['#F7E8C4','#EACC94','#D4A868'] },
+  { id:2, name:'Rose Wrap Dress',     price:1999, category:'Dresses',  tag:'BESTSELLER',colors:['#F4D0D8','#E8A0B4','#CC6E8A'] },
+  { id:3, name:'Sage Linen Co-ord',   price:3299, category:'Co-ords',  tag:'LIMITED',   colors:['#CDE0C8','#9EC298','#6A9964'] },
+  { id:4, name:'Coral Slip Dress',    price:1499, category:'Dresses',  tag:'SALE',      colors:['#F8C4A4','#EE8E68','#CC5830'] },
+  { id:5, name:'Indigo Block Kaftan', price:4299, category:'Kaftans',  tag:'EXCLUSIVE', colors:['#C0C4E8','#8888CC','#48489C'] },
+];
+</script>
+<script>
+const LS_P  = 'loveGuruProducts';
+const LS_WA = 'waNumber';
+let dragSrc = null;
+
+/* ── data ── */
+function getProducts() {
+  try {
+    const r = localStorage.getItem(LS_P);
+    if (r) { const p = JSON.parse(r); if (Array.isArray(p) && p.length) return p; }
+  } catch(e) {}
+  return typeof products !== 'undefined' ? JSON.parse(JSON.stringify(products)) : [];
+}
+function setProducts(arr) { localStorage.setItem(LS_P, JSON.stringify(arr)); }
+
+/* ── toast ── */
+let tt;
+function toast(m) {
+  const el = document.getElementById('toast');
+  el.textContent = m; el.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ── sidebar nav ── */
+function show(id) {
+  document.getElementById(id).scrollIntoView({ behavior:'smooth' });
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+/* ── gradient ── */
+function grad(colors) {
+  if (!colors || !colors.length) return '#E8DECE';
+  return `linear-gradient(145deg,${colors[0]},${colors[1]||colors[0]},${colors[2]||colors[0]})`;
+}
+
+/* ── render ── */
+function render() {
+  const prods = getProducts();
+  const list  = document.getElementById('pList');
+  document.getElementById('cnt').textContent = '(' + prods.length + ')';
+  list.innerHTML = '';
+
+  prods.forEach(p => {
+    /* item row */
+    const item = document.createElement('div');
+    item.className = 'p-item';
+    item.draggable = true;
+    item.dataset.id = p.id;
+    item.innerHTML =
+      '<div class="handle" title="drag">⠿</div>' +
+      '<div class="swatch" style="background:' + grad(p.colors) + '"></div>' +
+      '<div class="p-info">' +
+        '<div class="p-name">' + p.name + '<span class="p-tag">' + (p.tag||'') + '</span></div>' +
+        '<div class="p-meta">' + (p.category||'') + ' &nbsp;·&nbsp; ₹' + Number(p.price).toLocaleString('en-IN') + '</div>' +
+      '</div>' +
+      '<div class="p-btns">' +
+        '<button class="btn btn-s btn-sm btn-icon" title="Edit" onclick="toggleEdit(' + p.id + ')">✏️</button>' +
+        '<button class="btn btn-d btn-sm btn-icon" title="Delete" onclick="del(' + p.id + ')">🗑️</button>' +
+      '</div>';
+
+    /* edit panel */
+    const ep = document.createElement('div');
+    ep.className = 'edit-panel';
+    ep.id = 'ep' + p.id;
+    const cats = ['Dresses','Co-ords','Kaftans','Tops','Skirts','Sets'];
+    const tags = ['NEW','BESTSELLER','LIMITED','SALE','EXCLUSIVE','TRENDING','HOT PICK','STAFF PICK'];
+    ep.innerHTML =
+      '<div class="grid2" style="margin-bottom:10px">' +
+        '<div class="fg"><label>Name</label><input id="en' + p.id + '" value="' + p.name + '"></div>' +
+        '<div class="fg"><label>Price ₹</label><input type="number" id="ep' + p.id + '" value="' + p.price + '"></div>' +
+        '<div class="fg"><label>Category</label><select id="ec' + p.id + '">' + cats.map(c => '<option' + (c===p.category?' selected':'') + '>' + c + '</option>').join('') + '</select></div>' +
+        '<div class="fg"><label>Tag</label><select id="et' + p.id + '">' + tags.map(t => '<option' + (t===p.tag?' selected':'') + '>' + t + '</option>').join('') + '</select></div>' +
+      '</div>' +
+      '<div class="fa">' +
+        '<button class="btn btn-p btn-sm" onclick="saveEdit(' + p.id + ')">Save</button>' +
+        '<button class="btn btn-s btn-sm" onclick="toggleEdit(' + p.id + ')">Cancel</button>' +
+      '</div>';
+
+    list.appendChild(item);
+    list.appendChild(ep);
+  });
+
+  /* drag events */
+  list.querySelectorAll('.p-item').forEach(item => {
+    item.addEventListener('dragstart', e => {
+      dragSrc = item;
+      item.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging');
+      list.querySelectorAll('.p-item').forEach(i => i.classList.remove('drag-over'));
+    });
+    item.addEventListener('dragover', e => {
+      e.preventDefault();
+      if (item !== dragSrc) {
+        list.querySelectorAll('.p-item').forEach(i => i.classList.remove('drag-over'));
+        item.classList.add('drag-over');
+      }
+    });
+    item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+    item.addEventListener('drop', e => {
+      e.preventDefault();
+      if (!dragSrc || dragSrc === item) return;
+      item.classList.remove('drag-over');
+      const prods  = getProducts();
+      const srcId  = parseInt(dragSrc.dataset.id);
+      const tgtId  = parseInt(item.dataset.id);
+      const si     = prods.findIndex(p => p.id === srcId);
+      const ti     = prods.findIndex(p => p.id === tgtId);
+      const [moved] = prods.splice(si, 1);
+      prods.splice(ti, 0, moved);
+      setProducts(prods);
+      render();
+      toast('✦ Order Saved!');
+    });
+  });
+}
+
+/* ── CRUD ── */
+function toggleEdit(id) {
+  const ep = document.getElementById('ep' + id);
+  if (ep) ep.classList.toggle('open');
+}
+
+function saveEdit(id) {
+  const name  = document.getElementById('en' + id).value.trim();
+  const price = parseFloat(document.getElementById('ep' + id).value);
+  const cat   = document.getElementById('ec' + id).value;
+  const tag   = document.getElementById('et' + id).value;
+  if (!name || isNaN(price)) { toast('⚠ Fill required fields'); return; }
+  const prods = getProducts();
+  const idx   = prods.findIndex(p => p.id === id);
+  if (idx > -1) { prods[idx] = { ...prods[idx], name, price, category:cat, tag }; }
+  setProducts(prods);
+  render();
+  toast('✦ Product Updated');
+}
+
+function del(id) {
+  const prods = getProducts();
+  const p = prods.find(x => x.id === id);
+  if (!p || !confirm('Delete "' + p.name + '"?')) return;
+  setProducts(prods.filter(x => x.id !== id));
+  render();
+  toast('Deleted');
+}
+
+function addProduct() {
+  const name  = document.getElementById('nName').value.trim();
+  const price = parseFloat(document.getElementById('nPrice').value);
+  if (!name)          { document.getElementById('nName').focus();  toast('⚠ Name required'); return; }
+  if (isNaN(price)||price<1) { document.getElementById('nPrice').focus(); toast('⚠ Valid price required'); return; }
+  const cat   = document.getElementById('nCat').value;
+  const tag   = document.getElementById('nTag').value;
+  const prods = getProducts();
+  const id    = prods.length ? Math.max(...prods.map(p=>p.id)) + 1 : 1;
+  const palettes = [
+    ['#F7E8C4','#EACC94','#D4A868'],['#F4D0D8','#E8A0B4','#CC6E8A'],
+    ['#CDE0C8','#9EC298','#6A9964'],['#F8C4A4','#EE8E68','#CC5830'],
+    ['#C0C4E8','#8888CC','#48489C'],['#D8E8C8','#A8C890','#78A860'],
+  ];
+  const colors = palettes[id % palettes.length];
+  prods.push({ id, name, price, category:cat, tag, colors });
+  setProducts(prods);
+  clearAdd();
+  render();
+  toast('✦ Product Added');
+  document.getElementById('secProducts').scrollIntoView({ behavior:'smooth' });
+}
+
+function clearAdd() {
+  document.getElementById('nName').value  = '';
+  document.getElementById('nPrice').value = '';
+}
+
+/* ── WhatsApp ── */
+function saveWA() {
+  const v = document.getElementById('waIn').value.trim();
+  if (!v) { toast('⚠ Enter number first'); return; }
+  localStorage.setItem(LS_WA, v);
+  toast('✦ Number Saved');
+}
+
+/* ── Page Header ── */
+const LS_HERO = 'loveGuruHeader';
+
+const defaultHeader = { season:'Summer Collection', line1:'Summer', line2:'Collection', sub:'Warm days, effortless looks.' };
+
+function getHeader() {
+  try { const r = localStorage.getItem(LS_HERO); if (r) return { ...defaultHeader, ...JSON.parse(r) }; } catch(e) {}
+  return { ...defaultHeader };
+}
+
+function loadHeroInputs() {
+  const h = getHeader();
+  document.getElementById('hSeason').value = h.season;
+  document.getElementById('hLine1').value  = h.line1;
+  document.getElementById('hLine2').value  = h.line2;
+  document.getElementById('hSub').value    = h.sub;
+}
+
+function saveHero() {
+  const h = {
+    season: document.getElementById('hSeason').value.trim() || defaultHeader.season,
+    line1:  document.getElementById('hLine1').value.trim()  || defaultHeader.line1,
+    line2:  document.getElementById('hLine2').value.trim()  || defaultHeader.line2,
+    sub:    document.getElementById('hSub').value.trim()    || defaultHeader.sub,
+  };
+  localStorage.setItem(LS_HERO, JSON.stringify(h));
+  toast('✦ Header Saved');
+}
+
+function resetHero() {
+  if (!confirm('Reset to default header?')) return;
+  localStorage.removeItem(LS_HERO);
+  loadHeroInputs();
+  toast('Reset to default');
+}
+
+/* ── init ── */
+document.getElementById('waIn').value = localStorage.getItem(LS_WA) ||
+  (typeof WHATSAPP_NUMBER !== 'undefined' ? WHATSAPP_NUMBER : '');
+
+render();
+loadHeroInputs();
+</script>
+</body>
+</html>
