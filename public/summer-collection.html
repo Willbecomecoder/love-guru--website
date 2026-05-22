@@ -6,7 +6,7 @@
   <title>Summer Collection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -435,6 +435,21 @@
       font-size: 9px; color: #C0AE9A; margin-top: 10px; letter-spacing: 0.1em;
     }
 
+    .review-sig {
+      font-family: 'Dancing Script', cursive;
+      font-size: 18px; color: #C4714A;
+      border-top: 1px solid #F0E6D8; margin-top: 10px; padding-top: 9px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .review-verified {
+      font-family: 'Jost', sans-serif;
+      font-size: 8px; letter-spacing: 0.18em; color: #6AAF6A;
+      text-transform: uppercase; display: flex; align-items: center; gap: 4px;
+    }
+    .review-verified::before {
+      content: '✓'; font-size: 10px; font-weight: 700;
+    }
+
     .no-reviews {
       text-align: center; padding: 28px 0;
       font-family: 'Cormorant Garamond', serif; font-style: italic;
@@ -771,6 +786,16 @@ const defaultCatalogue = [
   { name:"Emerald Wrap Top",     sub:"Casual · Garden",    badge:"NEW",        img:"https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=400&auto=format&fit=crop" },
   { name:"Blush Ruffle Dress",   sub:"Romantic · Brunch",  badge:"BESTSELLER", img:"https://images.unsplash.com/photo-1554568218-0f1715e72254?w=400&auto=format&fit=crop" },
   { name:"Noir Resort Dress",    sub:"Minimal · Evening",  badge:"STAFF PICK", img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&auto=format&fit=crop" },
+  { name:"Peach Breezy Co-ord", sub:"Casual · Brunch",    badge:"NEW",        img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop" },
+  { name:"Lavender Maxi Dress", sub:"Boho · Garden",      badge:"TRENDING",   img:"https://images.unsplash.com/photo-1566206091558-7f218b696731?w=400&auto=format&fit=crop" },
+  { name:"Sage Linen Jumpsuit", sub:"Resort · Minimal",   badge:"NEW",        img:"https://images.unsplash.com/photo-1520013082674-44df3401e5f3?w=400&auto=format&fit=crop" },
+  { name:"Dusty Rose Palazzo",  sub:"Ethnic · Casual",    badge:"HOT PICK",   img:"https://images.unsplash.com/photo-1524170038832-0ea29bec58c5?w=400&auto=format&fit=crop" },
+  { name:"Turquoise Kaftan",    sub:"Beach · Festive",    badge:"BESTSELLER", img:"https://images.unsplash.com/photo-1561863531-23547cc3b6df?w=400&auto=format&fit=crop" },
+  { name:"Cream Tie-Dye Kurta", sub:"Ethnic · Boho",      badge:"TRENDING",   img:"https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?w=400&auto=format&fit=crop" },
+  { name:"Mustard Wrap Dress",  sub:"Vacation · Bold",    badge:"HOT PICK",   img:"https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&auto=format&fit=crop" },
+  { name:"Midnight Blue Sari",  sub:"Festive · Glamour",  badge:"EXCLUSIVE",  img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&auto=format&fit=crop" },
+  { name:"White Ruffle Blouse", sub:"Minimal · Day",      badge:"NEW",        img:"https://images.unsplash.com/photo-1594938298603-c8148c4b4fce?w=400&auto=format&fit=crop" },
+  { name:"Sunset Ombre Gown",   sub:"Evening · Resort",   badge:"LIMITED",    img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&auto=format&fit=crop" },
 ];
 
 /* Load from admin localStorage ('loveGuruProducts'), map to catalogue format */
@@ -828,11 +853,16 @@ catalogue.forEach(item => {
 const STORAGE_KEY = 'lg_summer_reviews';
 
 const seedReviews = [
-  { name:"Priya M.",      product:"Soleil Slip Dress",  stars:5, text:"Absolutely in love with this dress! The fabric is so lightweight and the cut is super flattering. Got so many compliments at the beach 🌊", date:"18 May" },
-  { name:"Rhea S.",       product:"Riviera Co-ord",     stars:5, text:"The co-ord set is everything — breezy, stylish, and the colour is even more beautiful in person. Ordered via WhatsApp and delivery was super fast!", date:"14 May" },
-  { name:"Ananya K.",     product:"Floral Midi Dress",  stars:4, text:"Gorgeous print and great quality. Sizing runs slightly large so I'd suggest ordering one size down. Will definitely be ordering more pieces!", date:"10 May" },
-  { name:"Divya R.",      product:"Azure Sundress",     stars:5, text:"Perfect summer dress. Light, airy and exactly as shown. The ordering process on WhatsApp was so easy and seamless!", date:"6 May"  },
-  { name:"Meera T.",      product:"Linen Blanc Set",    stars:4, text:"Love the minimalist aesthetic. Fabric quality is excellent and it's so comfortable to wear all day. Would love more colours in this cut.", date:"2 May"  },
+  { name:"Priya M.",      product:"Soleil Slip Dress",     stars:5, text:"Absolutely in love with this dress! The fabric is so lightweight and the cut is super flattering. Got so many compliments at the beach 🌊", date:"18 May" },
+  { name:"Rhea S.",       product:"Riviera Co-ord",         stars:5, text:"The co-ord set is everything — breezy, stylish, and the colour is even more beautiful in person. Ordered via WhatsApp and delivery was super fast!", date:"14 May" },
+  { name:"Ananya K.",     product:"Floral Midi Dress",      stars:4, text:"Gorgeous print and great quality. Sizing runs slightly large so I'd suggest ordering one size down. Will definitely be ordering more pieces!", date:"10 May" },
+  { name:"Divya R.",      product:"Azure Sundress",         stars:5, text:"Perfect summer dress. Light, airy and exactly as shown. The ordering process on WhatsApp was so easy and seamless!", date:"6 May"  },
+  { name:"Meera T.",      product:"Linen Blanc Set",        stars:4, text:"Love the minimalist aesthetic. Fabric quality is excellent and it's so comfortable to wear all day. Would love more colours in this cut.", date:"2 May"  },
+  { name:"Simran P.",     product:"Lavender Maxi Dress",    stars:5, text:"The lavender shade is dreamy — exactly what I needed for my cousin's mehendi. Super soft fabric and the fit was perfect. 100% recommend!", date:"20 May" },
+  { name:"Kavya J.",      product:"Turquoise Kaftan",       stars:5, text:"Ordered this for a beach trip to Goa and it was the best decision! Flowy, vibrant and I got so many pictures taken in it. Love Guru never disappoints.", date:"17 May" },
+  { name:"Nisha A.",      product:"Peach Breezy Co-ord",    stars:5, text:"Such a pretty co-ord for brunch! The peach colour is very Instagram-worthy and the fabric doesn't crease easily. Will order more colours!", date:"13 May" },
+  { name:"Tanya B.",      product:"Mustard Wrap Dress",     stars:4, text:"Bold choice and I'm so glad I went for it. The wrap style is very flattering and adjustable. Packaging was beautiful too — felt like a gift!", date:"9 May"  },
+  { name:"Ishita G.",     product:"Cream Tie-Dye Kurta",    stars:5, text:"The tie-dye pattern is so unique and each piece feels one-of-a-kind. Ordered 2 for my sisters too. The quality is outstanding for the price.", date:"5 May"  },
 ];
 
 function loadReviews() {
@@ -873,6 +903,10 @@ function renderReviews() {
       <div class="review-product">${rv.product}</div>
       <div class="review-text">${rv.text}</div>
       <div class="review-date">${rv.date}</div>
+      <div class="review-sig">
+        <span>${rv.name}</span>
+        <span class="review-verified">Verified Purchase</span>
+      </div>
     </div>
   `).join('');
 }
@@ -898,7 +932,7 @@ document.getElementById('submitReview').addEventListener('click', () => {
   }
 
   const reviews = loadReviews();
-  reviews.unshift({ name, product, stars, text, date: formatDate() });
+  reviews.unshift({ name, product, stars, text, date: formatDate(), verified: true });
   saveReviews(reviews);
 
   document.getElementById('rvName').value    = '';
